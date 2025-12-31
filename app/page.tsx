@@ -99,6 +99,17 @@ export default function Home() {
     window.open('https://wa.me/2349133555573', '_blank', 'noopener,noreferrer');
   };
 
+  // Scroll to collections section
+  const scrollToCollections = () => {
+    const element = document.getElementById('collections');
+    if (element) {
+      window.scrollTo({
+        top: element.offsetTop - 80,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   // Array of image filenames a through t (20 images)
   const wineImages = [
     'a.jpg', 'b.jpg', 'c.jpg', 'd.jpg', 'e.jpg', 'f.jpg', 'g.jpg', 'h.jpg', 
@@ -209,7 +220,7 @@ export default function Home() {
               <p className="hero-description">
                 DNY Wines Hub Is Your Trusted Destination For Premium Wines And Carefully Selected Accessories.
               </p>
-              <button className="cta-button animate-pulse">
+              <button className="cta-button animate-pulse" onClick={scrollToCollections}>
                 <span>Shop Our Collection</span>
                 <svg className="button-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M13 7L18 12L13 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -371,7 +382,7 @@ export default function Home() {
                 </p>
                 <div className="promotional-cta">
                   <p className="cta-text">Discover Premium Wines And Trusted Essentials, Delivered With Care And Authenticity</p>
-                  <button className="promotional-button">
+                  <button className="promotional-button" onClick={scrollToCollections}>
                     <span>Explore Our Selection</span>
                     <svg className="button-arrow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M13 7L18 12L13 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
