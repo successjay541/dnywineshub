@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import assetFetcher from './fetcher.ts';
 
 export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -14,24 +13,6 @@ export default function Home() {
     customers: 0,
     delivery: 0
   });
-  const [isLoading, setIsLoading] = useState(true);
-
-  // Preload assets on component mount
-  useEffect(() => {
-    const preloadAssets = async () => {
-      setIsLoading(true);
-      
-      // Use the new preloadLogo method
-      await assetFetcher.preloadLogo();
-      
-      // Wait for logo to load
-      setTimeout(() => {
-        setIsLoading(false);
-      }, 500);
-    };
-    
-    preloadAssets();
-  }, []);
 
   // Handle scroll effect for header
   useEffect(() => {
@@ -94,29 +75,13 @@ export default function Home() {
     }
   };
 
-  // Array of image filenames a through t (20 images)
-  const wineImages = [
+  // Array of image URLs - Replaced with local images
+    const wineImages = [
     'a.jpg', 'b.jpg', 'c.jpg', 'd.jpg', 'e.jpg', 'f.jpg', 'g.jpg', 'h.jpg', 
     'i.jpg', 'j.jpg', 'k.jpg', 'l.jpg', 'm.jpg', 'n.jpg', 'o.jpg', 'p.jpg', 
     'q.jpg', 'r.jpg', 's.jpg', 't.jpg'
   ];
 
-  // Loading screen
-  if (isLoading) {
-    return (
-      <div style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        backgroundColor: '#ffffff',
-        zIndex: 9999
-      }}>
-        {/* The fetcher.ts is handling the loading screen */}
-      </div>
-    );
-  }
 
   return (
     <>
@@ -127,7 +92,7 @@ export default function Home() {
             <div className="logo-container">
               <img 
                 src="/image/dnylogo.jpg" 
-                alt="DNY Wine Hub Logo" 
+                alt="Logo" 
                 className="logo-image"
               />
               <div className="logo-glow"></div>
@@ -136,7 +101,7 @@ export default function Home() {
               <div className="logo-sparkle logo-sparkle-3"></div>
             </div>
             <div className="logo-text">
-              <h1>DNY Wine Hub</h1>
+              <h1>DNY Wines Hub</h1>
               <div className="logo-tagline">Premium Wines & Essentials</div>
             </div>
           </div>
@@ -195,14 +160,14 @@ export default function Home() {
       </header>
 
       <main>
-        {/* Home Section - Updated with DNY Logo Image */}
+        {/* Home Section - Updated with Wine Hub Content */}
         <section id="home" className="section hero-section">
           <div className="hero-content">
             <div className="hero-text animate-slide-up">
               <h2 className="hero-title">PREMIUM WINES & ESSENTIALS</h2>
               <h3 className="hero-subtitle-main">CURATED FOR EVERY OCCASION</h3>
               <p className="hero-description">
-                DNY Wine Hub Is Your Trusted Destination For Premium Wines And Carefully Selected Accessories.
+                DNY Wines Hub Is Your Trusted Destination For Premium Wines And Carefully Selected Accessories.
               </p>
               <button className="cta-button animate-pulse">
                 <span>Shop Our Collection</span>
@@ -213,16 +178,29 @@ export default function Home() {
               </button>
             </div>
             <div className="hero-image-container animate-fade-in">
-              {/* REPLACED ANIMATION WITH DNY LOGO IMAGE */}
-              <div className="logo-display-container">
-                <div className="logo-display">
-                  <img 
-                    src="/image/dnylogo.jpg" 
-                    alt="DNY Wine Hub Logo" 
-                    className="logo-display-image"
-                  />
-                  <div className="logo-display-glow"></div>
+              <div className="wine-bottle floating">
+                <div className="bottle-neck"></div>
+                <div className="bottle-body"></div>
+                <div className="bottle-label">PREMIUM</div>
+                <div className="wine-liquid"></div>
+              </div>
+              <div className="wine-glass floating" style={{ animationDelay: '1s' }}>
+                <div className="glass-stem"></div>
+                <div className="glass-bowl">
+                  <div className="glass-wine"></div>
                 </div>
+                <div className="glass-base"></div>
+              </div>
+              <div className="grape-cluster floating" style={{ animationDelay: '2s' }}>
+                <div className="grape"></div>
+                <div className="grape"></div>
+                <div className="grape"></div>
+                <div className="grape"></div>
+                <div className="grape-stem"></div>
+              </div>
+              <div className="cork floating" style={{ animationDelay: '3s' }}>
+                <div className="cork-top"></div>
+                <div className="cork-body"></div>
               </div>
             </div>
           </div>
@@ -232,7 +210,7 @@ export default function Home() {
         <section className="stats-section animate-slide-up">
           <div className="stats-container">
             <div className="stats-header">
-              <h2 className="stats-title">Why Choose DNY Wine Hub?</h2>
+              <h2 className="stats-title">Why Choose DNY Wines Hub?</h2>
               <p className="stats-subtitle">Experience excellence in every bottle and accessory</p>
             </div>
             
@@ -321,7 +299,7 @@ export default function Home() {
                 {/* FIRST IMAGE */}
                 <div className="slide">
                   <div className="slide-image slide-image-1">
-                    <img src="/image/glenfidish.jpg" alt="Glenfidish Wine" />
+                    <img src="/image/glenfidish.jpg" alt="Hero" />
                     <div className="image-overlay"></div>
                   </div>
                 </div>
@@ -329,7 +307,7 @@ export default function Home() {
                 {/* SECOND IMAGE */}
                 <div className="slide">
                   <div className="slide-image slide-image-2">
-                    <img src="/image/Asconi.jpg" alt="Asconi Wine" />
+                    <img src="/image/Asconi.jpg" alt="Hero" />
                     <div className="image-overlay"></div>
                   </div>
                 </div>
@@ -356,7 +334,7 @@ export default function Home() {
           <div className="promotional-container">
             <div className="promotional-header">
               <h2 className="promotional-title">MORE THAN A WINE STORE</h2>
-              <p className="promotional-subtitle">DNY Wine Hub Was Created For People Who Appreciate Quality And Authenticity</p>
+              <p className="promotional-subtitle">DNY Wines Hub Was Created For People Who Appreciate Quality And Authenticity</p>
             </div>
             
             <div className="promotional-content">
@@ -379,19 +357,19 @@ export default function Home() {
               <div className="promotional-images">
                 <div className="image-grid">
                   <div className="image-item image-item-1">
-                    <img src="/image/1.jpg" alt="Wine Collection 1" />
+                    <img src="/image/1.jpg" alt="Hero" />
                     <div className="image-overlay-promo"></div>
                   </div>
                   <div className="image-item image-item-2">
-                    <img src="/image/2.jpg" alt="Wine Collection 2" />
+                    <img src="/image/2.jpg" alt="Hero" />
                     <div className="image-overlay-promo"></div>
                   </div>
                   <div className="image-item image-item-3">
-                    <img src="/image/3.jpg" alt="Wine Collection 3" />
+                    <img src="/image/3.jpg" alt="Hero" />
                     <div className="image-overlay-promo"></div>
                   </div>
                   <div className="image-item image-item-4">
-                    <img src="/image/4.jpg" alt="Wine Collection 4" />
+                    <img src="/image/4.jpg" alt="Hero" />
                     <div className="image-overlay-promo"></div>
                   </div>
                 </div>
@@ -405,7 +383,7 @@ export default function Home() {
           <div className="section-header">
             <h2 className="section-title">FIND YOUR PERFECT BOTTLE</h2>
             <p className="section-description">
-              To Complete The Experience, DNY Wine Hub Offers A Range Of Essential Accessories From Trusted Brands. 
+              To Complete The Experience, DNY Wines Hub Offers A Range Of Essential Accessories From Trusted Brands. 
               These Products Are Carefully Selected To Complement Your Purchase While Maintaining Quality And Authenticity.
             </p>
           </div>
@@ -440,7 +418,7 @@ export default function Home() {
             <div className="about-content">
               <div className="about-image-side">
                 <div className="about-wine-image">
-                  <img src="/image/dnylogo.jpg" alt="DNY Wine Hub Logo" />
+                  <img src="/image/dnylogo.jpg" alt="Hero" />
                   <div className="wine-image-overlay"></div>
                 </div>
               </div>
@@ -449,7 +427,7 @@ export default function Home() {
                 <div className="about-mission animate-slide-left">
                   <h3 className="mission-title">OUR MISSION</h3>
                   <p className="mission-description">
-                    At DNY Wine Hub, we believe that every bottle tells a story and every accessory enhances the experience. 
+                    At DNY Wines Hub, we believe that every bottle tells a story and every accessory enhances the experience. 
                     We are dedicated to bringing you the finest selection of premium wines and carefully curated essentials 
                     that celebrate the art of wine appreciation.
                   </p>
@@ -485,7 +463,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* UPDATED Contact Section - Removed location icon and adjusted font weights */}
+        {/* UPDATED Contact Section - Using your office address from the image */}
         <section id="contact" className="section contact-section">
           <div className="contact-container">
             <div className="contact-header">
@@ -497,12 +475,12 @@ export default function Home() {
                 <div className="address-card">
                   <div className="company-title">DNY WINES HUB LIMITED</div>
                   <div className="address-details">
-                    <p className="address-line">Justice Mall, 3 Nnobi Lane,</p>
-                    <p className="address-line">Lekki Peninsula II, Lekki Eti-Osa</p>
-                    <p className="address-line">Lagos State, Lagos, NG</p>
-                    <p className="address-line">Lekki - Epe Expy, Igbo-Efon,</p>
-                    <p className="address-line">Lagos I06104, Lekki, Lagos,</p>
-                    <p className="address-line">Nigeria</p>
+                    <p>Justice Mall, 3 Nnobi Lane,</p>
+                    <p>Lekki Peninsula II, Lekki Eti-Osa</p>
+                    <p>Lagos State, Lagos, NG</p>
+                    <p>Lekki - Epe Expy, Igbo-Efon,</p>
+                    <p>Lagos I06104, Lekki, Lagos,</p>
+                    <p>Nigeria</p>
                   </div>
                   <div className="contact-divider"></div>
                   <div className="contact-links">
@@ -510,18 +488,18 @@ export default function Home() {
                       <div className="contact-icon">📱</div>
                       <div className="contact-text">09133555573</div>
                     </div>
-                    <a href="https://www.instagram.com/dnywineshub" target="_blank" rel="noopener noreferrer" className="contact-item">
+                    <div className="contact-item">
                       <div className="contact-image-icon">
-                        <img src="/image/instagram.png" alt="Instagram" />
+                        <img src="/image/instagram.png" alt="Hero" />
                       </div>
                       <div className="contact-text">@Dnywineshub</div>
-                    </a>
-                    <a href="https://snapchat.com/t/d2v5ZFhh" target="_blank" rel="noopener noreferrer" className="contact-item">
+                    </div>
+                    <div className="contact-item">
                       <div className="contact-image-icon">
-                        <img src="/image/snaptchat.png" alt="Snapchat" />
+                        <img src="/image/snaptchat.png" alt="Hero" />
                       </div>
                       <div className="contact-text">@Dnywineshub</div>
-                    </a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -543,8 +521,8 @@ export default function Home() {
                 <div className="age-warning">
                   <div className="warning-icon">⚠️</div>
                   <div className="warning-text">
-                    <strong className="warning-bold">18+ Only | Drink Responsibly</strong>
-                    <p className="warning-message">Enjoy our premium selection responsibly and in moderation.</p>
+                    <strong>18+ Only | Drink Responsibly</strong>
+                    <p>Enjoy our premium selection responsibly and in moderation.</p>
                   </div>
                 </div>
               </div>
@@ -556,7 +534,7 @@ export default function Home() {
       <footer className="footer">
         <div className="footer-content">
           <div className="footer-logo">
-            <h2>DNY Wine Hub</h2>
+            <h2>DNY Wines Hub</h2>
             <p className="footer-tagline">Premium wines curated for every occasion</p>
           </div>
           <div className="footer-links">
@@ -570,7 +548,7 @@ export default function Home() {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© 2025 DNY Wine Hub. All rights reserved.</p>
+          <p>© 2025 DNY Wines Hub. All rights reserved.</p>
           <p className="footer-note">Curated with passion and precision</p>
         </div>
       </footer>
@@ -587,13 +565,11 @@ export default function Home() {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
           color: #333;
           overflow-x: hidden;
-          font-weight: normal; /* Reduced font weight */
         }
 
         a {
           text-decoration: none;
           color: inherit;
-          font-weight: normal; /* Reduced font weight */
         }
 
         button {
@@ -601,7 +577,6 @@ export default function Home() {
           background: none;
           cursor: pointer;
           font-family: inherit;
-          font-weight: normal; /* Reduced font weight */
         }
 
         /* Header Styles */
@@ -737,7 +712,7 @@ export default function Home() {
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
-          font-weight: 600; /* Reduced font weight */
+          font-weight: 700;
           letter-spacing: -0.5px;
           font-family: 'Georgia', serif;
           margin: 0;
@@ -754,7 +729,7 @@ export default function Home() {
           color: rgba(255, 255, 255, 0.7);
           letter-spacing: 1px;
           text-transform: uppercase;
-          font-weight: 400; /* Reduced font weight */
+          font-weight: 500;
           opacity: 0;
           transform: translateY(-10px);
           animation: taglineSlide 0.5s ease-out 0.5s forwards;
@@ -864,7 +839,7 @@ export default function Home() {
 
         .nav-link {
           position: relative;
-          font-weight: 400; /* Reduced font weight */
+          font-weight: 500;
           font-size: 1rem;
           padding: 8px 0;
           overflow: hidden;
@@ -960,7 +935,7 @@ export default function Home() {
           align-items: center;
           padding: 18px 0;
           font-size: 1.2rem;
-          font-weight: 400; /* Reduced font weight */
+          font-weight: 500;
           border-bottom: 1px solid rgba(255, 255, 255, 0.1);
           transition: all 0.3s ease;
         }
@@ -1005,7 +980,6 @@ export default function Home() {
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
-          font-weight: 600; /* Reduced font weight */
         }
 
         @media (max-width: 768px) {
@@ -1020,7 +994,6 @@ export default function Home() {
           max-width: 600px;
           margin: 0 auto 40px;
           line-height: 1.6;
-          font-weight: normal; /* Reduced font weight */
         }
 
         /* NEW STATS SECTION STYLES */
@@ -1063,7 +1036,6 @@ export default function Home() {
           -webkit-text-fill-color: transparent;
           background-clip: text;
           font-family: 'Georgia', serif;
-          font-weight: 600; /* Reduced font weight */
         }
 
         @media (max-width: 768px) {
@@ -1078,7 +1050,6 @@ export default function Home() {
           max-width: 500px;
           margin: 0 auto;
           line-height: 1.6;
-          font-weight: normal; /* Reduced font weight */
         }
 
         .stats-grid {
@@ -1146,7 +1117,7 @@ export default function Home() {
 
         .stat-number {
           font-size: 3.5rem;
-          font-weight: 600; /* Reduced font weight */
+          font-weight: 700;
           margin-bottom: 10px;
           color: #8B4513;
           display: flex;
@@ -1169,14 +1140,14 @@ export default function Home() {
         .plus, .percent, .hours {
           font-size: 1.5rem;
           color: #D2691E;
-          font-weight: 500; /* Reduced font weight */
+          font-weight: 600;
         }
 
         .stat-label {
           font-size: 1.3rem;
           margin-bottom: 10px;
           color: #333;
-          font-weight: 500; /* Reduced font weight */
+          font-weight: 600;
           line-height: 1.3;
         }
 
@@ -1191,7 +1162,6 @@ export default function Home() {
           font-size: 0.95rem;
           line-height: 1.5;
           opacity: 0.9;
-          font-weight: normal; /* Reduced font weight */
         }
 
         .stat-decoration {
@@ -1219,14 +1189,14 @@ export default function Home() {
           overflow: hidden;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 200px) {
           .image-slider-section {
             padding: 40px 20px;
           }
         }
 
         .slider-container {
-          max-width: 800px;
+          max-width: 300px;
           margin: 0 auto;
           position: relative;
         }
@@ -1368,7 +1338,6 @@ export default function Home() {
           font-family: 'Georgia', serif;
           text-transform: uppercase;
           letter-spacing: 2px;
-          font-weight: 600; /* Reduced font weight */
         }
 
         @media (max-width: 768px) {
@@ -1384,7 +1353,7 @@ export default function Home() {
           max-width: 700px;
           margin: 0 auto;
           line-height: 1.6;
-          font-weight: 400; /* Reduced font weight */
+          font-weight: 500;
         }
 
         @media (max-width: 768px) {
@@ -1417,7 +1386,7 @@ export default function Home() {
           font-size: 1.2rem;
           color: #444;
           line-height: 1.7;
-          font-weight: 300; /* Reduced font weight */
+          font-weight: 300;
           letter-spacing: 0.3px;
         }
 
@@ -1440,7 +1409,7 @@ export default function Home() {
           color: #333;
           margin-bottom: 25px;
           line-height: 1.6;
-          font-weight: 400; /* Reduced font weight */
+          font-weight: 500;
         }
 
         .promotional-button {
@@ -1452,7 +1421,7 @@ export default function Home() {
           padding: 16px 35px;
           border-radius: 50px;
           font-size: 1rem;
-          font-weight: 500; /* Reduced font weight */
+          font-weight: 600;
           box-shadow: 0 5px 20px rgba(139, 69, 19, 0.3);
           transition: all 0.3s ease;
           text-transform: uppercase;
@@ -1613,7 +1582,7 @@ export default function Home() {
           color: white;
           padding: 15px 20px;
           font-size: 1rem;
-          font-weight: 500; /* Reduced font weight */
+          font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 1px;
           width: 100%;
@@ -1714,7 +1683,6 @@ export default function Home() {
           font-family: 'Georgia', serif;
           text-transform: uppercase;
           letter-spacing: 1px;
-          font-weight: 600; /* Reduced font weight */
         }
 
         @media (max-width: 768px) {
@@ -1727,7 +1695,7 @@ export default function Home() {
           font-size: 1.8rem;
           margin-bottom: 25px;
           color: #D4AF37;
-          font-weight: 300; /* Reduced font weight */
+          font-weight: 300;
           letter-spacing: 2px;
           text-transform: uppercase;
         }
@@ -1744,7 +1712,7 @@ export default function Home() {
           margin-bottom: 40px;
           line-height: 1.6;
           max-width: 500px;
-          font-weight: 300; /* Reduced font weight */
+          font-weight: 300;
           letter-spacing: 0.5px;
         }
 
@@ -1757,7 +1725,7 @@ export default function Home() {
           padding: 18px 40px;
           border-radius: 50px;
           font-size: 1.1rem;
-          font-weight: 500; /* Reduced font weight */
+          font-weight: 600;
           box-shadow: 0 5px 20px rgba(139, 69, 19, 0.4);
           transition: all 0.3s ease;
           overflow: hidden;
@@ -1784,7 +1752,7 @@ export default function Home() {
           transform: translateX(5px);
         }
 
-        /* UPDATED: Replaced animation with DNY Logo Image */
+        /* Wine Animation Elements */
         .hero-image-container {
           flex: 1;
           position: relative;
@@ -1802,81 +1770,223 @@ export default function Home() {
           }
         }
 
-        .logo-display-container {
-          width: 300px;
+        .floating {
+          animation: float 6s ease-in-out infinite;
+          position: absolute;
+        }
+
+        /* Wine Bottle */
+        .wine-bottle {
+          width: 120px;
           height: 300px;
           position: relative;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          animation-delay: 0s;
         }
 
-        .logo-display {
-          position: relative;
-          width: 250px;
-          height: 250px;
-          animation: logoFloat 6s ease-in-out infinite;
-        }
-
-        .logo-display-image {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          border-radius: 20px;
-          box-shadow: 
-            0 0 40px rgba(212, 175, 55, 0.4),
-            0 0 80px rgba(139, 69, 19, 0.3),
-            0 20px 60px rgba(0, 0, 0, 0.5);
-          border: 3px solid rgba(212, 175, 55, 0.3);
-          transition: all 0.5s ease;
-          position: relative;
-          z-index: 2;
-        }
-
-        .logo-display:hover .logo-display-image {
-          transform: scale(1.05) rotate(2deg);
-          box-shadow: 
-            0 0 60px rgba(212, 175, 55, 0.6),
-            0 0 100px rgba(139, 69, 19, 0.4),
-            0 30px 80px rgba(0, 0, 0, 0.6);
-          border-color: rgba(212, 175, 55, 0.5);
-        }
-
-        .logo-display-glow {
+        .bottle-neck {
           position: absolute;
-          top: -20px;
-          left: -20px;
-          right: -20px;
-          bottom: -20px;
-          background: radial-gradient(circle at center, 
-            rgba(212, 175, 55, 0.3) 0%,
-            rgba(139, 69, 19, 0.2) 40%,
-            transparent 70%);
-          border-radius: 30px;
-          animation: logoGlowPulse 4s ease-in-out infinite;
-          z-index: 1;
+          top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 30px;
+          height: 80px;
+          background: rgba(255, 255, 255, 0.8);
+          border-radius: 10px 10px 0 0;
+          backdrop-filter: blur(10px);
         }
 
-        @keyframes logoFloat {
+        .bottle-body {
+          position: absolute;
+          top: 80px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 100px;
+          height: 200px;
+          background: rgba(255, 255, 255, 0.9);
+          border-radius: 40px 40px 10px 10px;
+          backdrop-filter: blur(10px);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .bottle-label {
+          position: absolute;
+          top: 140px;
+          left: 50%;
+          transform: translateX(-50%);
+          background: linear-gradient(90deg, #D4AF37, #FFD700);
+          padding: 8px 15px;
+          border-radius: 20px;
+          font-size: 0.8rem;
+          font-weight: bold;
+          color: #1a1a1a;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .wine-liquid {
+          position: absolute;
+          top: 80px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 100px;
+          height: 160px;
+          background: linear-gradient(to bottom, #800020, #B3002D);
+          border-radius: 40px 40px 10px 10px;
+          overflow: hidden;
+        }
+
+        .wine-liquid::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 20px;
+          background: rgba(255, 255, 255, 0.2);
+          animation: wine-shimmer 3s ease-in-out infinite;
+        }
+
+        /* Wine Glass */
+        .wine-glass {
+          width: 80px;
+          height: 150px;
+          top: 180px;
+          right: 120px;
+          animation-delay: 1s;
+        }
+
+        .glass-stem {
+          position: absolute;
+          bottom: 20px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 5px;
+          height: 60px;
+          background: rgba(255, 255, 255, 0.9);
+          backdrop-filter: blur(10px);
+        }
+
+        .glass-bowl {
+          position: absolute;
+          top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 80px;
+          height: 100px;
+          background: rgba(255, 255, 255, 0.3);
+          border-radius: 40px 40px 0 0;
+          backdrop-filter: blur(10px);
+          overflow: hidden;
+        }
+
+        .glass-wine {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          height: 70px;
+          background: linear-gradient(to top, #800020, #B3002D);
+          border-radius: 40px 40px 0 0;
+          animation: wine-sway 4s ease-in-out infinite;
+        }
+
+        .glass-base {
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 30px;
+          height: 20px;
+          background: rgba(255, 255, 255, 0.9);
+          border-radius: 50%;
+          backdrop-filter: blur(10px);
+        }
+
+        /* Grape Cluster */
+        .grape-cluster {
+          width: 100px;
+          height: 120px;
+          bottom: 100px;
+          left: 100px;
+          animation-delay: 2s;
+        }
+
+        .grape {
+          position: absolute;
+          width: 25px;
+          height: 25px;
+          background: linear-gradient(135deg, #6A0DAD, #8A2BE2);
+          border-radius: 50%;
+          box-shadow: 0 3px 10px rgba(106, 13, 173, 0.4);
+        }
+
+        .grape:nth-child(1) { top: 10px; left: 10px; }
+        .grape:nth-child(2) { top: 30px; left: 30px; }
+        .grape:nth-child(3) { top: 50px; left: 15px; }
+        .grape:nth-child(4) { top: 70px; left: 35px; }
+
+        .grape-stem {
+          position: absolute;
+          top: 0;
+          left: 20px;
+          width: 3px;
+          height: 30px;
+          background: linear-gradient(to bottom, #228B22, #32CD32);
+          transform: rotate(-20deg);
+        }
+
+        /* Cork */
+        .cork {
+          width: 40px;
+          height: 60px;
+          top: 50px;
+          right: 200px;
+          animation-delay: 3s;
+        }
+
+        .cork-top {
+          position: absolute;
+          top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 40px;
+          height: 15px;
+          background: linear-gradient(135deg, #8B4513, #A0522D);
+          border-radius: 10px 10px 0 0;
+        }
+
+        .cork-body {
+          position: absolute;
+          top: 15px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 35px;
+          height: 45px;
+          background: linear-gradient(135deg, #A0522D, #8B4513);
+          border-radius: 0 0 8px 8px;
+        }
+
+        /* New Animations */
+        @keyframes wine-shimmer {
+          0%, 100% { transform: translateY(0); opacity: 0.3; }
+          50% { transform: translateY(10px); opacity: 0.6; }
+        }
+
+        @keyframes wine-sway {
+          0%, 100% { transform: rotate(0deg); }
+          50% { transform: rotate(2deg); }
+        }
+
+        @keyframes float {
           0%, 100% {
             transform: translateY(0) rotate(0deg);
           }
           33% {
-            transform: translateY(-15px) rotate(1deg);
+            transform: translateY(-20px) rotate(1deg);
           }
           66% {
-            transform: translateY(5px) rotate(-1deg);
-          }
-        }
-
-        @keyframes logoGlowPulse {
-          0%, 100% {
-            opacity: 0.7;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 1;
-            transform: scale(1.05);
+            transform: translateY(10px) rotate(-1deg);
           }
         }
 
@@ -1915,7 +2025,7 @@ export default function Home() {
 
         .brand-title {
           font-size: 4rem;
-          font-weight: 700; /* Reduced font weight */
+          font-weight: 900;
           color: #8B4513;
           margin-bottom: 20px;
           letter-spacing: 3px;
@@ -1942,7 +2052,7 @@ export default function Home() {
         .badge {
           padding: 8px 20px;
           border-radius: 25px;
-          font-weight: 500; /* Reduced font weight */
+          font-weight: 600;
           font-size: 0.9rem;
           letter-spacing: 1px;
           text-transform: uppercase;
@@ -1965,7 +2075,7 @@ export default function Home() {
           color: #666;
           letter-spacing: 2px;
           text-transform: uppercase;
-          font-weight: 400; /* Reduced font weight */
+          font-weight: 500;
         }
 
         @media (max-width: 768px) {
@@ -2043,7 +2153,6 @@ export default function Home() {
           font-family: 'Georgia', serif;
           text-transform: uppercase;
           letter-spacing: 1px;
-          font-weight: 600; /* Reduced font weight */
         }
 
         @media (max-width: 768px) {
@@ -2056,7 +2165,6 @@ export default function Home() {
           color: #555;
           line-height: 1.7;
           font-size: 1.1rem;
-          font-weight: normal; /* Reduced font weight */
         }
 
         .about-values {
@@ -2074,7 +2182,6 @@ export default function Home() {
           text-transform: uppercase;
           letter-spacing: 1px;
           text-align: center;
-          font-weight: 600; /* Reduced font weight */
         }
 
         @media (max-width: 768px) {
@@ -2120,22 +2227,19 @@ export default function Home() {
           font-size: 1.2rem;
           color: #333;
           margin-bottom: 10px;
-          font-weight: 500; /* Reduced font weight */
+          font-weight: 600;
         }
 
         .value-item p {
           color: #666;
           font-size: 0.9rem;
           line-height: 1.5;
-          font-weight: normal; /* Reduced font weight */
         }
 
-        /* UPDATED Contact Section - Removed location icon and adjusted font weights */
+        /* UPDATED Contact Section - Using your office address from the image */
         .contact-section {
           background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
           color: #fff;
-          position: relative;
-          overflow: hidden;
         }
 
         .contact-section::before {
@@ -2168,16 +2272,13 @@ export default function Home() {
           -webkit-text-fill-color: transparent;
           background-clip: text;
           font-family: 'Georgia', serif;
-          font-weight: 600; /* Reduced font weight */
-          letter-spacing: 1.5px;
         }
 
         .contact-description {
           font-size: 1.2rem;
-          color: #ddd;
+          color: #aaa;
           max-width: 600px;
           margin: 0 auto;
-          font-weight: 400; /* Reduced font weight */
         }
 
         .contact-content {
@@ -2194,12 +2295,12 @@ export default function Home() {
         }
 
         .contact-address {
-          background: rgba(255, 255, 255, 0.08);
+          background: rgba(255, 255, 255, 0.05);
           border-radius: 20px;
           padding: 40px;
-          backdrop-filter: blur(15px);
-          border: 1px solid rgba(255, 255, 255, 0.15);
-          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
         .address-card {
@@ -2208,124 +2309,70 @@ export default function Home() {
           gap: 25px;
         }
 
-        /* UPDATED: Company title - adjusted font weight */
         .company-title {
-          font-size: 2.4rem;
-          font-weight: 600; /* Reduced font weight */
-          color: #FFD700;
-          margin-bottom: 15px;
+          font-size: 2rem;
+          font-weight: 700;
+          color: #D4AF37;
+          margin-bottom: 10px;
           font-family: 'Georgia', serif;
           text-transform: uppercase;
-          letter-spacing: 2px;
-          text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
-          line-height: 1.3;
-          text-align: center;
+          letter-spacing: 1px;
         }
 
         @media (max-width: 768px) {
           .company-title {
-            font-size: 2rem;
-            letter-spacing: 1.5px;
+            font-size: 1.6rem;
           }
         }
 
-        @media (max-width: 480px) {
-          .company-title {
-            font-size: 1.7rem;
-            letter-spacing: 1px;
-          }
-        }
-
-        /* UPDATED: Address details - removed location icon and adjusted font weight */
         .address-details {
           display: flex;
           flex-direction: column;
-          gap: 12px;
-          font-size: 1.2rem;
-          line-height: 1.8;
-          color: #fff;
-          font-weight: 400; /* Reduced font weight */
-          letter-spacing: 0.4px;
+          gap: 8px;
+          font-size: 1.1rem;
+          line-height: 1.6;
+          color: #ddd;
         }
 
-        .address-line {
+        .address-details p {
           margin: 0;
-          padding: 5px 0;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-          position: relative;
-          padding-left: 0; /* Removed padding for icon */
-        }
-
-        /* REMOVED location icon */
-        .address-line::before {
-          display: none; /* Hide the location icon */
-        }
-
-        @media (max-width: 768px) {
-          .address-details {
-            font-size: 1.1rem;
-            line-height: 1.7;
-          }
-        }
-
-        @media (max-width: 480px) {
-          .address-details {
-            font-size: 1rem;
-            line-height: 1.6;
-          }
         }
 
         .contact-divider {
-          height: 3px;
-          background: linear-gradient(90deg, transparent, #D4AF37, transparent);
-          margin: 25px 0;
-          border-radius: 2px;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+          margin: 15px 0;
         }
 
         .contact-links {
           display: flex;
           flex-direction: column;
-          gap: 18px;
+          gap: 15px;
         }
 
         .contact-item {
           display: flex;
           align-items: center;
-          gap: 18px;
-          padding: 18px 22px;
-          background: rgba(255, 255, 255, 0.1);
-          border-radius: 12px;
-          border: 2px solid rgba(255, 255, 255, 0.15);
+          gap: 15px;
+          padding: 15px;
+          background: rgba(255, 255, 255, 0.05);
+          border-radius: 10px;
+          border: 1px solid rgba(255, 255, 255, 0.1);
           transition: all 0.3s ease;
-          font-weight: 400; /* Reduced font weight */
         }
 
         .contact-item:hover {
-          background: rgba(255, 255, 255, 0.15);
-          transform: translateX(8px);
-          border-color: #D4AF37;
-          box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
-        }
-
-        .contact-icon {
-          font-size: 1.8rem;
-          color: #FFD700;
-          font-weight: normal; /* Reduced font weight */
-          min-width: 40px;
-          text-align: center;
+          background: rgba(255, 255, 255, 0.1);
+          transform: translateX(5px);
+          border-color: rgba(212, 175, 55, 0.3);
         }
 
         .contact-image-icon {
-          width: 50px;
-          height: 50px;
-          border-radius: 12px;
-          background-color: rgba(255, 255, 255, 0.95);
+          width: 40px;
+          height: 40px;
+          border-radius: 10px;
+          background-color: rgba(255, 255, 255, 0.9);
           overflow: hidden;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 5px;
-          min-width: 50px;
         }
 
         .contact-image-icon img {
@@ -2334,18 +2381,10 @@ export default function Home() {
           object-fit: contain;
         }
 
-        /* UPDATED: Contact text - adjusted font weight */
         .contact-text {
-          font-size: 1.2rem;
+          font-size: 1.1rem;
           color: #fff;
-          font-weight: 400; /* Reduced font weight */
-          letter-spacing: 0.5px;
-        }
-
-        @media (max-width: 768px) {
-          .contact-text {
-            font-size: 1.1rem;
-          }
+          font-weight: 500;
         }
 
         .contact-policies {
@@ -2355,102 +2394,69 @@ export default function Home() {
         }
 
         .policies-section {
-          background: rgba(255, 255, 255, 0.08);
+          background: rgba(255, 255, 255, 0.05);
           border-radius: 15px;
           padding: 30px;
-          border-left: 5px solid #D4AF37;
+          border-left: 4px solid #D4AF37;
           transition: all 0.3s ease;
-          backdrop-filter: blur(10px);
         }
 
         .policies-section:hover {
-          background: rgba(255, 255, 255, 0.12);
+          background: rgba(255, 255, 255, 0.08);
           transform: translateY(-5px);
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
-        /* UPDATED: Policies title - adjusted font weight */
         .policies-title {
-          font-size: 1.6rem;
-          color: #FFD700;
-          margin-bottom: 18px;
+          font-size: 1.5rem;
+          color: #D4AF37;
+          margin-bottom: 15px;
           font-family: 'Georgia', serif;
-          font-weight: 600; /* Reduced font weight */
-          letter-spacing: 1px;
         }
 
         @media (max-width: 768px) {
           .policies-title {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
           }
         }
 
-        /* UPDATED: Policies description - adjusted font weight */
         .policies-description {
-          color: #eee;
-          line-height: 1.7;
-          font-size: 1.1rem;
-          font-weight: 400; /* Reduced font weight */
-          letter-spacing: 0.3px;
-        }
-
-        @media (max-width: 768px) {
-          .policies-description {
-            font-size: 1rem;
-          }
+          color: #bbb;
+          line-height: 1.6;
+          font-size: 1rem;
         }
 
         .age-warning {
           display: flex;
           align-items: center;
-          gap: 20px;
-          padding: 25px;
-          background: rgba(128, 0, 32, 0.3);
+          gap: 15px;
+          padding: 20px;
+          background: rgba(128, 0, 32, 0.2);
           border-radius: 15px;
-          border: 2px solid rgba(255, 107, 107, 0.4);
-          margin-top: 15px;
-          backdrop-filter: blur(10px);
+          border: 1px solid rgba(128, 0, 32, 0.3);
+          margin-top: 10px;
         }
 
         .warning-icon {
-          font-size: 2.5rem;
+          font-size: 2rem;
           color: #ff6b6b;
-          min-width: 50px;
-          text-align: center;
         }
 
         .warning-text {
           flex: 1;
         }
 
-        /* UPDATED: Warning text - adjusted font weight */
-        .warning-bold {
+        .warning-text strong {
           display: block;
           color: #ff6b6b;
-          font-size: 1.4rem;
-          margin-bottom: 8px;
+          font-size: 1.2rem;
+          margin-bottom: 5px;
           font-family: 'Georgia', serif;
-          font-weight: 600; /* Reduced font weight */
-          letter-spacing: 1px;
-          text-shadow: 0 2px 5px rgba(255, 107, 107, 0.3);
         }
 
-        .warning-message {
-          color: #ffd1d1;
-          font-size: 1rem;
+        .warning-text p {
+          color: #ddd;
+          font-size: 0.9rem;
           margin: 0;
-          font-weight: 400; /* Reduced font weight */
-          line-height: 1.6;
-        }
-
-        @media (max-width: 768px) {
-          .warning-bold {
-            font-size: 1.2rem;
-          }
-          
-          .warning-message {
-            font-size: 0.95rem;
-          }
         }
 
         /* Footer */
@@ -2485,13 +2491,11 @@ export default function Home() {
           background-clip: text;
           margin-bottom: 10px;
           font-family: 'Georgia', serif;
-          font-weight: 600; /* Reduced font weight */
         }
 
         .footer-tagline {
           color: #aaa;
           font-size: 0.9rem;
-          font-weight: normal; /* Reduced font weight */
         }
 
         .footer-links {
@@ -2503,7 +2507,6 @@ export default function Home() {
         .footer-links a {
           color: #ccc;
           transition: color 0.3s ease;
-          font-weight: normal; /* Reduced font weight */
         }
 
         .footer-links a:hover {
@@ -2542,7 +2545,6 @@ export default function Home() {
           display: flex;
           justify-content: space-between;
           flex-wrap: wrap;
-          font-weight: normal; /* Reduced font weight */
         }
 
         @media (max-width: 768px) {
@@ -2554,7 +2556,6 @@ export default function Home() {
 
         .footer-note {
           color: #D4AF37;
-          font-weight: normal; /* Reduced font weight */
         }
 
         /* Animations */
